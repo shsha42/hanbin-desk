@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>한빈의 책상</title>
+<meta name="claude:search" content="숲 벽화와 따뜻한 조명이 있는 어두운 방의 데스크 셋업 사진으로 시작하는 개인 홈페이지. 책상 위 검은 고양이 비서 투슬이 말풍선으로 인사하고, 가운데 모니터를 누르면 화면이 확대되며 밤 숲 픽셀 아트의 레트로 바탕화면으로 들어가 자기소개, 좋아하는 것, 플레이리스트, 메모, 반응속도 테스트 창을 연다. 사진 속 물건을 누르면 고양이가 한마디씩 한다.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{color-scheme:dark;--ink:#eef1ec;--dim:#a7b0aa;--line:rgba(255,255,255,.12);--acc:#f0b35a}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:#0e1312;color:var(--ink);font:16px/1.65 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow:hidden;word-break:keep-all;letter-spacing:-.01em}
+button,a{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#room{position:fixed;inset:0;transition:transform 1.2s cubic-bezier(.6,0,.2,1);will-change:transform}
+#room svg{width:100%;height:100%;display:block}
+.lamp{animation:lamp 5s ease-in-out infinite}
+@keyframes lamp{50%{opacity:.55}}
+.ring{animation:ring 2.4s ease-out infinite}
+@keyframes ring{0%{opacity:.8}100%{opacity:0}}
+#scrHit,.hs rect{cursor:pointer}
+#hint{position:fixed;z-index:3;transform:translate(-50%,-100%);background:rgba(240,179,90,.95);color:#2a1a06;font-size:13.5px;font-weight:700;padding:6px 13px;border-radius:999px;pointer-events:none;white-space:nowrap;animation:hb 2s ease-in-out infinite;transition:opacity .3s}
+@keyframes hb{50%{margin-top:-4px}}
+</style>
+<div id="room">
+<svg id="sv" viewBox="0 0 1672 941" preserveAspectRatio="xMidYMid slice" role="img" aria-label="숲 벽화가 그려진 어두운 방의 책상. 가로와 세로 모니터, 원목 스피커, 원목 키보드, 에디슨 전구, 타공판, 고양이 인형이 놓인 선반, 책상 위에 엎드린 검은 고양이가 있습니다.">
+  <defs>
+    <radialGradient id="warm" r=".5"><stop offset="0" stop-color="#ffc46b" stop-opacity=".45"/><stop offset="1" stop-color="#ffc46b" stop-opacity="0"/></radialGradient>
+    <radialGradient id="teal" r=".5"><stop offset="0" stop-color="#5fd0c0" stop-opacity=".14"/><stop offset="1" stop-color="#5fd0c0" stop-opacity="0"/></radialGradient>
+  </defs>
+  <image href="img/desk.jpg" width="1672" height="941"/>
+  <ellipse class="lamp" cx="280" cy="518" rx="120" ry="100" fill="url(#warm)"/>
+  <ellipse class="lamp" cx="236" cy="58" rx="110" ry="72" fill="url(#warm)" style="animation-delay:-2s"/>
+  <ellipse cx="870" cy="410" rx="440" ry="230" fill="url(#teal)"/>
+  <!-- live desk clock -->
+  <rect x="984" y="580" width="74" height="28" rx="3" fill="#0c0d0f"/>
+  <text id="dclk" x="1021" y="602" text-anchor="middle" font-family="Pretendard,sans-serif" font-weight="500" font-size="19" fill="#9fe0ff" letter-spacing="1.5">--:--</text>
+  <rect id="scr" x="644" y="325" width="436" height="210" fill="none"/>
+  <rect class="ring" x="636" y="317" width="452" height="230" rx="6" fill="none" stroke="#f0b35a" stroke-width="3"/>
+  <rect id="scrHit" x="636" y="317" width="452" height="230" fill="transparent" tabindex="0" role="button" aria-label="모니터 눌러서 컴퓨터 켜기"/>
+  <g class="hs">
+    <rect id="catHit" data-s="cat" x="1212" y="500" width="280" height="142" fill="transparent"/>
+    <rect data-s="spk" x="348" y="460" width="112" height="162" fill="transparent"/>
+    <rect data-s="spk" x="1098" y="460" width="110" height="162" fill="transparent"/>
+    <rect data-s="bulb" x="238" y="482" width="82" height="142" fill="transparent"/>
+    <rect data-s="plush" x="1252" y="185" width="92" height="102" fill="transparent"/>
+    <rect data-s="clock" x="1048" y="38" width="160" height="160" fill="transparent"/>
+    <rect data-s="cam" x="60" y="172" width="258" height="345" fill="transparent"/>
+    <rect data-s="lantern" x="172" y="4" width="128" height="106" fill="transparent"/>
+    <rect data-s="kb" x="632" y="622" width="256" height="52" fill="transparent"/>
+    <rect data-s="vert" x="462" y="278" width="172" height="286" fill="transparent"/>
+    <rect data-s="plant" x="0" y="390" width="160" height="551" fill="transparent"/>
+  </g>
+</svg>
+</div>
+<div id="hint">모니터를 눌러 보십시오</div>
+
+<style>
+#brand{position:fixed;left:max(3vw,14px);top:16px;z-index:4;font-size:14.5px;font-weight:600;color:var(--ink);background:rgba(16,20,19,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:7px 14px;border-radius:999px;border:1px solid var(--line)}
+#brand span{font-weight:400;color:var(--dim);margin-left:6px}
+#bub{position:fixed;z-index:5;width:min(340px,calc(100vw - 24px));background:#fbf7ef;color:#1d1a16;border-radius:18px;padding:14px 18px 15px;box-shadow:0 18px 40px rgba(0,0,0,.5);transition:opacity .35s,transform .35s;transform-origin:var(--tx,90%) 100%}
+#bub::after{content:"";position:absolute;bottom:-10px;left:var(--tx,90%);margin-left:-11px;border:11px solid transparent;border-top-color:#fbf7ef;border-bottom:0}
+#bub b{display:block;font-size:12.5px;color:#b0641e;font-weight:700;margin-bottom:2px}
+#line{margin:0;font-size:16px;line-height:1.65;font-weight:500;min-height:1.65em}
+#bub.pop{animation:pop .3s ease-out}
+@keyframes pop{from{transform:scale(.92);opacity:.4}}
+#opts{position:fixed;left:50%;bottom:max(2.5vh,12px);transform:translateX(-50%);z-index:5;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;width:min(860px,calc(100vw - 24px));transition:opacity .4s}
+#opts button,#opts a{min-height:44px;display:inline-flex;align-items:center;gap:8px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(16,20,19,.66);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:var(--ink);font-size:14.5px;text-decoration:none;transition:background .2s,border-color .2s}
+#opts button:hover,#opts a:hover{background:rgba(40,46,44,.85);border-color:rgba(240,179,90,.6)}
+#opts .pri{background:rgba(240,179,90,.92);color:#2a1a06;font-weight:700;border-color:transparent}
+#opts .pri:hover{background:#f6c27a}
+#opts a span{font-size:12px;color:var(--dim)}
+body.pc #bub,body.pc #opts,body.pc #brand,body.pc #hint,body.zoom #bub,body.zoom #opts,body.zoom #brand,body.zoom #hint{opacity:0;pointer-events:none}
+#pc{position:fixed;inset:0;z-index:10;opacity:0;pointer-events:none;transition:opacity .5s;background:#0f1d1c}
+body.pc #pc{opacity:1;pointer-events:auto}
+#pc iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+#boot{position:absolute;inset:0;display:grid;place-items:center;background:rgba(10,16,15,.75);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:#fff;z-index:2;transition:opacity .5s}
+#boot.off{opacity:0;pointer-events:none}
+#boot div{text-align:center}
+#boot b{display:block;font-size:clamp(26px,4vw,38px);font-weight:600;margin-bottom:6px}
+#boot span{color:var(--dim)}
+#bub.dock{left:12px!important;right:12px;width:auto;bottom:calc(var(--ob,150px) + 18px);top:auto!important}
+#bub.dock::after{display:none}
+#bub.dock b::before{content:'';display:inline-block;width:14px;height:12px;margin-right:6px;vertical-align:-1px;background:#1a1716;clip-path:polygon(0 100%,0 15%,20% 0,35% 25%,65% 25%,80% 0,100% 15%,100% 100%)}
+@media(max-width:640px){#room{bottom:26%}#opts{bottom:12px;gap:6px}#opts button,#opts a{font-size:14px;padding:0 13px}#line{font-size:15px}}
+</style>
+<div id="brand">이한빈<span>대표의 책상</span></div>
+<div id="bub" aria-live="polite"><b>투슬 비서</b><p id="line"></p></div>
+<nav id="opts" aria-label="투슬에게 물어보기">
+  <button class="pri" id="goPc">대표님 컴퓨터를 켜 볼 수 있을까요?</button>
+  <button data-q="0">대표님은 어떤 분이신가요?</button>
+  <button data-q="1">언제 돌아오시나요?</button>
+  <button data-q="home">처음으로</button>
+</nav>
+<section id="pc" aria-label="대표님 컴퓨터">
+  <iframe id="pcf" src="pc.html" title="대표님 컴퓨터 바탕화면"></iframe>
+  <div id="boot"><div><b>환영합니다</b><span>대표님 컴퓨터에 접속하고 있습니다</span></div></div>
+</section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sv=$('sv'),room=$('room'),scr=$('scr'),hint=$('hint'),bub=$('bub'),line=$('line'),cat=$('catHit');
+
+function tick(){const t=new Date();$('dclk').textContent=String(t.getHours()).padStart(2,'0')+':'+String(t.getMinutes()).padStart(2,'0')}
+tick();setInterval(tick,20000);
+
+function fit(){const nar=innerWidth/innerHeight<1.1;sv.setAttribute('viewBox',nar?'615 150 510 791':'0 0 1672 941')}
+function place(){
+  if(document.body.classList.contains('pc'))return;
+  const r=scr.getBoundingClientRect();hint.style.left=(r.left+r.width/2)+'px';hint.style.top=(r.top-18)+'px';
+  if(innerWidth/innerHeight<1.1){bub.classList.add('dock');bub.style.left='';bub.style.top='';return}
+  bub.classList.remove('dock');
+  const c=cat.getBoundingClientRect(),hx=c.left+c.width*0.3,hy=c.top+c.height*0.12;
+  const w=bub.offsetWidth,h=bub.offsetHeight;
+  let left=Math.min(Math.max(12,hx-60),innerWidth-w-12);
+  let top=Math.max(64,hy-h-14);
+  bub.style.left=left+'px';bub.style.top=top+'px';
+  bub.style.setProperty('--tx',Math.min(Math.max(22,hx-left),w-22)+'px');
+}
+fit();
+const bro=new ResizeObserver(place);bro.observe(bub);
+const oro=new ResizeObserver(()=>document.body.style.setProperty('--ob',$('opts').offsetHeight+'px'));oro.observe($('opts'));
+addEventListener('resize',()=>{fit();place()});
+
+let tt=0,full='';
+function say(t){
+  clearInterval(tt);full=t;bub.classList.remove('pop');void bub.offsetWidth;bub.classList.add('pop');
+  if(still){line.textContent=t;return}
+  let i=0;line.textContent='';tt=setInterval(()=>{i++;line.textContent=t.slice(0,i);if(i>=t.length)clearInterval(tt)},32)
+}
+bub.addEventListener('click',()=>{clearInterval(tt);line.textContent=full});
+
+const hello='안녕하십니까. 이한빈 대표님의 자리를 지키고 있는 비서 투슬입니다. 현재 대표님은 꿈을 찾고 계십니다. 필요하신 것이 있으시면 말씀해 주십시오.';
+const ans=['이것저것 경험하며 하고 싶은 일을 찾아가고 계신 분입니다. 자세한 소개는 대표님 컴퓨터에 정리되어 있습니다.','정해진 시간은 없습니다. 다만 찾으시는 것을 찾으면 돌아오실 겁니다.'];
+const lines={
+ cat:'네, 투슬입니다. 대표님 자리는 제가 잘 지키고 있습니다.',
+ spk:'대표님의 스피커입니다. 소리가 좋아서 대표님이 아끼시는 물건입니다.',
+ bulb:'에디슨 전구입니다. 밤에 이 불빛 아래가 제 자리입니다.',
+ plush:'선반 위 고양이 인형입니다. 저를 닮았다고 대표님이 사 오셨습니다. 제가 더 잘생겼습니다.',
+ plant:'대표님이 키우시는 화분입니다. 물은 대표님이 주시고, 저는 감독만 합니다.',
+ cam:'타공판입니다. 작은 화분과 소품을 걸어 두셨습니다.',
+ lantern:'종이 등입니다. 은은해서 제가 낮잠 자기 딱 좋습니다.',
+ kb:'원목 키보드입니다. 제가 가끔 그 위를 지나가면 이상한 글자가 입력됩니다.',
+ vert:'세로 모니터입니다. 저 화면은 대표님만 쓰십니다. 가운데 모니터를 눌러 보십시오.'
+};
+document.querySelectorAll('.hs [data-s]').forEach(r=>r.addEventListener('click',()=>say(lines[r.dataset.s])));
+document.querySelector('[data-s="clock"]').addEventListener('click',()=>say('벽시계입니다. 지금은 '+new Date().toLocaleTimeString('ko-KR',{hour:'numeric',minute:'2-digit'})+'입니다.'));
+$('opts').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b)return;say(b.dataset.q==='home'?hello:ans[+b.dataset.q])});
+setTimeout(()=>{place();say(hello)},400);
+
+function enter(){
+  if(document.body.classList.contains('pc'))return;
+  room.style.transform='';const r=scr.getBoundingClientRect();
+  const cx=r.left+r.width/2,cy=r.top+r.height/2,s=Math.max(innerWidth/r.width,innerHeight/r.height)*1.04;
+  room.style.transformOrigin=cx+'px '+cy+'px';
+  room.style.transform=`translate(${innerWidth/2-cx}px,${innerHeight/2-cy}px) scale(${s})`;
+  document.body.classList.add('zoom');
+  setTimeout(()=>{document.body.classList.remove('zoom');document.body.classList.add('pc');$('boot').classList.remove('off');setTimeout(()=>$('boot').classList.add('off'),1300);try{$('pcf').contentWindow.focus()}catch(e){}},still?0:1050);
+}
+function leave(){
+  document.body.classList.remove('pc');
+  setTimeout(()=>{room.style.transform='';setTimeout(place,1300);say('다녀오셨습니까. 더 필요하신 것이 있으시면 말씀해 주십시오.')},250);
+}
+$('scrHit').addEventListener('click',enter);
+$('scrHit').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();enter()}});
+$('goPc').addEventListener('click',enter);
+addEventListener('message',e=>{if(e.data==='hb-office')leave()});
+}
+</script>
+</body>
+</html>
