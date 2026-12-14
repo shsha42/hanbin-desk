@@ -45,6 +45,7 @@ button,a{font:inherit;color:inherit;cursor:pointer}
   <rect id="scr" x="644" y="325" width="436" height="210" fill="none"/>
   <rect class="ring" x="636" y="317" width="452" height="230" rx="6" fill="none" stroke="#f0b35a" stroke-width="3"/>
   <rect id="scrHit" x="636" y="317" width="452" height="230" fill="transparent" tabindex="0" role="button" aria-label="모니터 눌러서 컴퓨터 켜기"/>
+  <g class="notes" aria-hidden="true"><text x="390" y="455">♪</text><text x="425" y="440">♫</text><text x="1140" y="455">♫</text><text x="1175" y="440">♪</text></g>
   <g class="hs">
     <rect id="catHit" data-s="cat" x="1212" y="500" width="280" height="142" fill="transparent"/>
     <rect data-s="spk" x="348" y="460" width="112" height="162" fill="transparent"/>
@@ -80,6 +81,7 @@ button,a{font:inherit;color:inherit;cursor:pointer}
 body.pc #bub,body.pc #opts,body.pc #brand,body.pc #hint,body.zoom #bub,body.zoom #opts,body.zoom #brand,body.zoom #hint{opacity:0;pointer-events:none}
 #pc{position:fixed;inset:0;z-index:10;opacity:0;pointer-events:none;transition:opacity .5s;background:#0f1d1c}
 body.pc #pc{opacity:1;pointer-events:auto}
+.notes text{font-size:34px;fill:#f0b35a;opacity:0;pointer-events:none}body.music .notes text{animation:note 2.4s ease-in-out infinite}body.music .notes text:nth-child(2n){animation-delay:-1.2s}@keyframes note{0%{opacity:0;transform:translateY(10px)}30%{opacity:.9}100%{opacity:0;transform:translateY(-34px)}}
 #pc iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
 #boot{position:absolute;inset:0;display:grid;place-items:center;background:rgba(10,16,15,.75);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:#fff;z-index:2;transition:opacity .5s}
 #boot.off{opacity:0;pointer-events:none}
@@ -152,7 +154,14 @@ const lines={
  kb:'원목 키보드입니다. 제가 가끔 그 위를 지나가면 이상한 글자가 입력됩니다.',
  vert:'세로 모니터입니다. 저 화면은 대표님만 쓰십니다. 가운데 모니터를 눌러 보십시오.'
 };
-document.querySelectorAll('.hs [data-s]').forEach(r=>r.addEventListener('click',()=>say(lines[r.dataset.s])));
+let mus={state:'idle',title:''};
+function spk(){
+  if(mus.state==='idle'){say(lines.spk);return}
+  try{$('pcf').contentWindow.postMessage('hb-music-toggle','*')}catch(e){}
+  say(mus.state==='playing'?'음악을 잠시 멈춰 두었습니다. 스피커를 다시 누르시면 이어서 틀어 드리겠습니다.':'「'+mus.title+'」 이어서 틀어 드리겠습니다.')
+}
+addEventListener('message',e=>{if(e.data&&e.data.hb==='music'){mus=e.data;document.body.classList.toggle('music',mus.state==='playing')}});
+document.querySelectorAll('.hs [data-s]').forEach(r=>r.addEventListener('click',()=>r.dataset.s==='spk'?spk():say(lines[r.dataset.s])));
 document.querySelector('[data-s="clock"]').addEventListener('click',()=>say('벽시계입니다. 지금은 '+new Date().toLocaleTimeString('ko-KR',{hour:'numeric',minute:'2-digit'})+'입니다.'));
 $('opts').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b)return;say(b.dataset.q==='home'?hello:ans[+b.dataset.q])});
 setTimeout(()=>{place();say(hello)},400);

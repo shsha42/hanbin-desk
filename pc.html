@@ -266,7 +266,8 @@ const vid=u=>{u=String(u||'');const m=u.match(/(?:v=|youtu\.be\/|embed\/|shorts\
 const fmt=t=>{t=Math.max(0,Math.floor(t||0));return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')};
 const row=(i)=>{const [t,a,,d]=songs[i];return `<span class="n">${String(i+1).padStart(2,'0')}</span><span class="t">${esc(t)}<span>${esc(a)}</span></span><span class="d">${esc(d||'')}</span>`};
 function showList(on){stage.classList.toggle('list',on);if(on&&si>=0)ul.children[si].scrollIntoView({block:'center'})}
-function setPlay(on){ply.textContent=on?'❚❚':'▶';ply.setAttribute('aria-label',on?'일시정지':'재생');tape.classList.toggle('spin',on);showList(!on)}
+let lastSt='';function tell(st){if(st===lastSt)return;lastSt=st;try{parent!==window&&parent.postMessage({hb:'music',state:st,title:si>=0?songs[si][0]:''},'*')}catch(e){}}
+function setPlay(on){tell(on?'playing':'paused');ply.textContent=on?'❚❚':'▶';ply.setAttribute('aria-label',on?'일시정지':'재생');tape.classList.toggle('spin',on);showList(!on)}
 function mark(){ul.querySelectorAll('li').forEach((li,k)=>li.classList.toggle('sel',k===si));now.innerHTML=row(si);if(stage.classList.contains('list'))ul.children[si].scrollIntoView({block:'center',behavior:'smooth'})}
 function pick(i,go=true){if(!songs.length)return;si=(i+songs.length)%songs.length;mark();
   msg.textContent='';cur.textContent='0:00';seek.value=0;dur.textContent=songs[si][3]||'0:00';
@@ -287,6 +288,7 @@ else{
   seek.oninput=()=>{dragging=true;const d=ready?yp.getDuration():0;if(d)cur.textContent=fmt(seek.value/1000*d)};
   seek.onchange=()=>{dragging=false;const d=ready?yp.getDuration():0;if(d)yp.seekTo(seek.value/1000*d,true)};
   document.querySelector('#w-music .x')?.addEventListener('click',()=>{if(ready)yp.pauseVideo()});
+  addEventListener('message',e=>{if(e.data==='hb-music-toggle'&&ready&&vbox.classList.contains('on')){const st=yp.getPlayerState();st===1||st===3?yp.pauseVideo():yp.playVideo()}});
   window.onYouTubeIframeAPIReady=()=>{yp=new YT.Player('yt',{width:'100%',height:'100%',playerVars:{playsinline:1,rel:0},events:{
     onReady:()=>{ready=true;seek.disabled=vol.disabled=false;yp.setVolume(+vol.value);if(want>=0){const w=want;want=-1;pick(w)}},
     onStateChange:e=>{const on=e.data===1||e.data===3;if(e.data!==-1&&e.data!==5)setPlay(on);clearInterval(ptk);if(e.data===1)ptk=setInterval(step,500);if(e.data===0)pick(si+1);step()},
