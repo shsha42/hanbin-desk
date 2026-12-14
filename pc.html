@@ -268,7 +268,7 @@ const LI={
 const likes=[['star','투슬리스','제일 좋아하는 캐릭터입니다.'],['game','게임','게임하는 것을 좋아합니다. 시간 가는 줄 모르고 합니다.'],['food','음식','맛있는 것을 먹을 때가 제일 행복합니다.'],['paw','동물','강아지, 고양이, 카피바라까지 동물을 정말 좋아합니다.'],['cam','풍경 사진','예쁜 풍경을 보면 꼭 사진으로 남깁니다.'],['note','음악','요즘 듣는 노래는 플레이리스트에 모아 두었습니다.']];
 $('likes').innerHTML=likes.map(([i,h,p])=>`<div><svg viewBox="0 0 16 16" aria-hidden="true">${LI[i]}</svg><span><h3>${h}</h3><p>${p}</p></span></div>`).join('');
 
-const ME=[['stand',378,'눌러 보세요!'],['peace',309,'반갑습니다! ✌'],['laptop',257,'꿈 찾는 중…'],['game',261,'게임 한 판만!'],['puppy',239,'강아지 최고'],['sleep',242,'쿨쿨…'],['tee',304,'오늘은 편한 옷'],['selfie',304,'찰칵! 📸']];
+const ME=[['stand',378,'눌러 보세요!'],['peace',309,'반갑습니다! ✌'],['laptop',257,'꿈 찾는 중…'],['game',261,'게임 한 판만!'],['eat',303,'냠냠, 맛있다!'],['sleep',242,'쿨쿨…'],['tee',304,'오늘은 편한 옷'],['jump',359,'꿈을 향해 점프!']];
 ME.forEach(([n])=>{new Image().src='img/me-'+n+'.png'});
 let mi=0;$('me').onclick=()=>{mi=(mi+1)%ME.length;const [n,h,t]=ME[mi];$('me').style.height=(62*h/378)+'%';$('meImg').src='img/me-'+n+'.png';$('meTip').textContent=t};
 const ul=$('songs'),stage=$('stage'),vbox=$('vbox'),now=$('now'),tape=$('tape'),prv=$('prv'),nxt=$('nxt'),ply=$('ply'),mut=$('mut'),seek=$('seek'),cur=$('cur'),dur=$('dur'),msg=$('msg'),vol=$('vol'),vv=$('vv');
