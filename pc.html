@@ -53,9 +53,13 @@ button{font:inherit;color:inherit;cursor:pointer}
 </style>
 
 <section class="win" id="w-profile" data-t="이한빈.exe" data-i="profile" hidden><div class="body">
-  <style>#w-profile{width:min(720px,calc(100vw - 24px))}.pf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}.art{padding:0;overflow:hidden;aspect-ratio:4/5}.art svg{width:100%;height:100%;display:block;shape-rendering:crispEdges}.info{padding:22px 20px;display:flex;flex-direction:column;gap:6px}.info ul{list-style:none;margin:0 0 14px;padding:0;font-size:21px;line-height:1.8}.info li::before{content:"";display:inline-block;width:10px;height:10px;background:var(--fr);margin-right:12px;vertical-align:3px}.info p{text-align:center;color:var(--dim);font-size:16px;line-height:1.9;margin:auto 0 0}.heart{display:block;text-align:center;margin-top:10px}.heart svg{width:28px;height:26px;shape-rendering:crispEdges}@media(max-width:560px){.pf{grid-template-columns:1fr}.art{aspect-ratio:16/10}}</style>
+  <style>#w-profile{width:min(720px,calc(100vw - 24px))}.pf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}.art{padding:0;overflow:hidden;aspect-ratio:4/5}.art{position:relative}#me{position:absolute;left:50%;bottom:3%;transform:translateX(-50%);height:62%;padding:0;border:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;cursor:pointer}
+#me img{height:100%;width:auto;display:block;image-rendering:pixelated;filter:drop-shadow(0 0 1px #fbf6ec) drop-shadow(0 0 6px #ffe2a666);animation:bob 1.6s steps(2) infinite}#me:active img{transform:scale(.96)}
+#meTip{position:absolute;bottom:100%;margin-bottom:6px;white-space:nowrap;padding:3px 10px;font-size:14px;background:#fbf6ec;color:var(--frd);border:3px solid var(--frd);border-radius:6px;box-shadow:3px 3px 0 #00000044}
+@keyframes bob{50%{transform:translateY(-3px)}}
+.art svg{width:100%;height:100%;display:block;shape-rendering:crispEdges}.info{padding:22px 20px;display:flex;flex-direction:column;gap:6px}.info ul{list-style:none;margin:0 0 14px;padding:0;font-size:21px;line-height:1.8}.info li::before{content:"";display:inline-block;width:10px;height:10px;background:var(--fr);margin-right:12px;vertical-align:3px}.info p{text-align:center;color:var(--dim);font-size:16px;line-height:1.9;margin:auto 0 0}.heart{display:block;text-align:center;margin-top:10px}.heart svg{width:28px;height:26px;shape-rendering:crispEdges}@media(max-width:560px){.pf{grid-template-columns:1fr}.art{aspect-ratio:16/10}}</style>
   <div class="pf">
-    <div class="pane art"><svg id="pa" viewBox="0 0 80 100" preserveAspectRatio="xMidYMid slice" aria-label="밤 숲 속 책상 픽셀 그림"></svg></div>
+    <div class="pane art"><svg id="pa" viewBox="0 0 80 100" preserveAspectRatio="xMidYMid slice" aria-label="밤 숲 속 책상 픽셀 그림"></svg><button id="me" aria-label="이한빈 캐릭터, 누르면 다른 모습이 나옵니다"><span id="meTip">눌러 보세요!</span><img id="meImg" src="img/me-stand.png" alt=""></button></div>
     <div class="pane info">
       <ul><li>이한빈</li><li>꿈을 찾아가는 중</li><li>투슬리스 · 게임 · 음식</li></ul>
       <p>안녕하십니까, 이한빈입니다.<br>이것저것 해 보면서<br>하고 싶은 것을 찾아가고 있습니다.<br>천천히, 그래도 꾸준히 가 보겠습니다.</p>
@@ -264,6 +268,9 @@ const LI={
 const likes=[['star','투슬리스','제일 좋아하는 캐릭터입니다.'],['game','게임','게임하는 것을 좋아합니다. 시간 가는 줄 모르고 합니다.'],['food','음식','맛있는 것을 먹을 때가 제일 행복합니다.'],['paw','동물','강아지, 고양이, 카피바라까지 동물을 정말 좋아합니다.'],['cam','풍경 사진','예쁜 풍경을 보면 꼭 사진으로 남깁니다.'],['note','음악','요즘 듣는 노래는 플레이리스트에 모아 두었습니다.']];
 $('likes').innerHTML=likes.map(([i,h,p])=>`<div><svg viewBox="0 0 16 16" aria-hidden="true">${LI[i]}</svg><span><h3>${h}</h3><p>${p}</p></span></div>`).join('');
 
+const ME=[['stand',378,'눌러 보세요!'],['peace',309,'반갑습니다! ✌'],['laptop',257,'꿈 찾는 중…'],['game',261,'게임 한 판만!'],['puppy',239,'강아지 최고'],['sleep',242,'쿨쿨…'],['tee',304,'오늘은 편한 옷'],['selfie',304,'찰칵! 📸']];
+ME.forEach(([n])=>{new Image().src='img/me-'+n+'.png'});
+let mi=0;$('me').onclick=()=>{mi=(mi+1)%ME.length;const [n,h,t]=ME[mi];$('me').style.height=(62*h/378)+'%';$('meImg').src='img/me-'+n+'.png';$('meTip').textContent=t};
 const ul=$('songs'),stage=$('stage'),vbox=$('vbox'),now=$('now'),tape=$('tape'),prv=$('prv'),nxt=$('nxt'),ply=$('ply'),mut=$('mut'),seek=$('seek'),cur=$('cur'),dur=$('dur'),msg=$('msg'),vol=$('vol'),vv=$('vv');
 let si=-1,yp=null,ready=false,want=-1,ptk=0,dragging=false;
 const vid=u=>{u=String(u||'');const m=u.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{11})/);return m?m[1]:/^[\w-]{11}$/.test(u)?u:''};
