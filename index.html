@@ -64,7 +64,6 @@ button,a{font:inherit;color:inherit;cursor:pointer}
   </g>
 </svg>
 </div>
-<div id="hint">모니터를 눌러 보십시오</div>
 
 <style>
 #brand{position:fixed;left:max(3vw,14px);top:16px;z-index:4;font-size:14.5px;font-weight:600;color:var(--ink);background:rgba(16,20,19,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:7px 14px;border-radius:999px;border:1px solid var(--line)}
@@ -113,7 +112,7 @@ body.pc #pc{opacity:1;pointer-events:auto}
 {
 const $=id=>document.getElementById(id);
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const sv=$('sv'),room=$('room'),scr=$('scr'),hint=$('hint'),bub=$('bub'),line=$('line'),cat=$('catHit');
+const sv=$('sv'),room=$('room'),scr=$('scr'),bub=$('bub'),line=$('line'),cat=$('catHit');
 
 function tick(){const t=new Date();$('dclk').textContent=String(t.getHours()).padStart(2,'0')+':'+String(t.getMinutes()).padStart(2,'0')}
 tick();setInterval(tick,20000);
@@ -121,7 +120,7 @@ tick();setInterval(tick,20000);
 function fit(){const nar=innerWidth/innerHeight<1.1;sv.setAttribute('viewBox',nar?'615 150 510 791':'0 0 1672 941')}
 function place(){
   if(document.body.classList.contains('pc'))return;
-  const r=scr.getBoundingClientRect();hint.style.left=(r.left+r.width/2)+'px';hint.style.top=(r.top-18)+'px';
+  const r=scr.getBoundingClientRect();
   if(innerWidth/innerHeight<1.1){bub.classList.add('dock');bub.style.left='';bub.style.top='';return}
   bub.classList.remove('dock');
   const c=cat.getBoundingClientRect(),hx=c.left+c.width*0.3,hy=c.top+c.height*0.12;
