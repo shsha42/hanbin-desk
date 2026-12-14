@@ -152,7 +152,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 {
 /* 노래를 추가하려면 [제목, 가수] 형태로 이 목록에 넣으면 됩니다 */
 // 노래 목록: ['제목','가수','유튜브 링크','길이(선택)']
-const songs=[];
+const songs=[
+ ['바람의 노래','소향','https://www.youtube.com/watch?v=-Dt9Iik1AwI'],
+];
 
 const $=id=>document.getElementById(id);
 const P=(c,r)=>r.map(([x,y,w,h])=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}"/>`).join('');
