@@ -160,6 +160,8 @@ function spk(){
   try{$('pcf').contentWindow.postMessage('hb-music-toggle','*')}catch(e){}
   say(mus.state==='playing'?'음악을 잠시 멈춰 두었습니다. 스피커를 다시 누르시면 이어서 틀어 드리겠습니다.':'「'+mus.title+'」 이어서 틀어 드리겠습니다.')
 }
+// 홈페이지에서 처음 아무 곳이나 누르면 배경음악 시작 (브라우저 규칙상 소리 있는 자동재생은 첫 클릭 후에만 가능)
+addEventListener('pointerdown',()=>{try{$('pcf').contentWindow.postMessage('hb-music-start','*')}catch(e){}},{once:true});
 addEventListener('message',e=>{if(e.data&&e.data.hb==='music'){mus=e.data;document.body.classList.toggle('music',mus.state==='playing')}});
 document.querySelectorAll('.hs [data-s]').forEach(r=>r.addEventListener('click',()=>r.dataset.s==='spk'?spk():say(lines[r.dataset.s])));
 document.querySelector('[data-s="clock"]').addEventListener('click',()=>say('벽시계입니다. 지금은 '+new Date().toLocaleTimeString('ko-KR',{hour:'numeric',minute:'2-digit'})+'입니다.'));
