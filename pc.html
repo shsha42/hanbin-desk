@@ -62,8 +62,8 @@ button{font:inherit;color:inherit;cursor:pointer}
   <div class="pf">
     <div class="pane art"><img id="pa" src="img/profile-bg.png" alt="노을 진 유채꽃밭 픽셀 그림"><button id="me" aria-label="이한빈 캐릭터, 누르면 다른 모습이 나옵니다"><span id="meTip">눌러 보세요!</span><img id="meImg" src="img/me-stand.png" alt=""></button></div>
     <div class="pane info">
-      <ul><li>이한빈</li><li>꿈을 찾아가는 중</li><li>투슬리스 · 게임 · 음식</li></ul>
-      <p>안녕하십니까, 이한빈입니다.<br>이것저것 해 보면서<br>하고 싶은 것을 찾아가고 있습니다.<br>천천히, 그래도 꾸준히 가 보겠습니다.</p>
+      <ul><li>이한빈</li><li>좋아하는 걸 모으는 중</li><li>투슬리스 · 게임 · 음식</li></ul>
+      <p>안녕하십니까, 이한빈입니다.<br>좋아하는 것을<br>하나씩 모으고 있는 사람입니다.<br>천천히, 그래도 꾸준히 모아 보겠습니다.</p>
       <span class="heart"><svg viewBox="0 0 14 13" aria-hidden="true"><path fill="#f0b35a" d="M2 0h3v1h1v1h2V1h1V0h3v1h1v1h1v4h-1v1h-1v1h-1v1h-1v1H9v1H8v1H6v-1H5v-1H4V9H3V8H2V7H1V6H0V2h1V1h1z"/></svg></span>
     </div>
   </div>
@@ -121,7 +121,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 <section class="win" id="w-memo" data-t="메모장.exe" data-i="memo" hidden><div class="body">
   <style>#w-memo{width:min(400px,calc(100vw - 24px))}.memo{padding:14px 20px;font-size:16px;line-height:1.9;background:repeating-linear-gradient(#fff 0 29px,#dcebe5 29px 30px);min-height:170px}.memo b{font-weight:400;color:var(--frd)}</style>
-  <div class="pane memo"><b>한빈의 한마디</b><br><br>찾아와 주셔서 감사합니다.<br>천천히 둘러보시고 편하게 쉬다 가십시오.<br><br>오늘도 꿈을 찾는 중입니다.</div>
+  <div class="pane memo"><b>한빈의 한마디</b><br><br>찾아와 주셔서 감사합니다.<br>천천히 둘러보시고 편하게 쉬다 가십시오.<br><br>오늘도 좋아하는 걸 하나 모으는 중입니다.</div>
 </div></section>
 
 <section class="win" id="w-game" data-t="반응속도.exe" data-i="game" hidden><div class="body">
@@ -292,7 +292,7 @@ const LI={
 const likes=[['star','투슬리스','제일 좋아하는 캐릭터입니다.'],['game','게임','게임하는 것을 좋아합니다. 시간 가는 줄 모르고 합니다.'],['food','음식','맛있는 것을 먹을 때가 제일 행복합니다.'],['paw','동물','강아지, 고양이, 카피바라까지 동물을 정말 좋아합니다.'],['cam','풍경 사진','예쁜 풍경을 보면 꼭 사진으로 남깁니다.'],['note','음악','요즘 듣는 노래는 플레이리스트에 모아 두었습니다.']];
 $('likes').innerHTML=likes.map(([i,h,p])=>`<div><svg viewBox="0 0 16 16" aria-hidden="true">${LI[i]}</svg><span><h3>${h}</h3><p>${p}</p></span></div>`).join('');
 
-const ME=[['stand',378,'눌러 보세요!'],['hi',369,'반갑습니다! ✌'],['laptop',257,'꿈 찾는 중…'],['game',261,'게임 한 판만!'],['eat',303,'냠냠, 맛있다!'],['run',343,'러닝 중'],['walk',270,'강아지 산책 중'],['sleep',242,'쿨쿨…'],['tee',304,'오늘은 편한 옷']];
+const ME=[['stand',378,'눌러 보세요!'],['hi',369,'반갑습니다! ✌'],['laptop',257,'좋아하는 거 모으는 중…'],['game',261,'게임 한 판만!'],['eat',303,'냠냠, 맛있다!'],['run',343,'러닝 중'],['walk',270,'강아지 산책 중'],['sleep',242,'쿨쿨…'],['tee',304,'오늘은 편한 옷']];
 ME.forEach(([n])=>{new Image().src='img/me-'+n+'.png'});
 let mi=0;$('me').onclick=()=>{mi=(mi+1)%ME.length;const [n,h,t]=ME[mi];$('me').style.height=(62*h/378)+'%';$('meImg').src='img/me-'+n+'.png';$('meTip').textContent=t};
 const ul=$('songs'),stage=$('stage'),vbox=$('vbox'),now=$('now'),tape=$('tape'),prv=$('prv'),nxt=$('nxt'),ply=$('ply'),mut=$('mut'),seek=$('seek'),cur=$('cur'),dur=$('dur'),msg=$('msg'),vol=$('vol'),vv=$('vv');
@@ -343,7 +343,7 @@ else{
    - 대답 안에 {시간} 이라고 쓰면 지금 시각으로 바뀝니다. 줄바꿈은 \n */
 const jarvis=[
  ['넌 누구야?',['누구','이름','자비스','소개'],'저는 자비스입니다. 이한빈 님이 직접 만든 개인 비서입니다.\n이 컴퓨터를 관리하고 손님을 안내하고 있습니다.'],
- ['한빈이는 어떤 사람이야?',['한빈','주인','대표','어떤 사람'],'이한빈 님은 꿈을 찾아가는 중인 분입니다.\n이것저것 해 보면서 천천히, 그래도 꾸준히 가고 계십니다.','w-profile'],
+ ['한빈이는 어떤 사람이야?',['한빈','주인','대표','어떤 사람'],'이한빈 님은 좋아하는 걸 하나씩 모으고 있는 분입니다.\n투슬리스, 게임, 음식, 음악처럼 좋아하는 것들을 이 컴퓨터에 차곡차곡 모아 두셨습니다.','w-profile'],
  ['좋아하는 게 뭐야?',['좋아','취미','관심'],'투슬리스, 게임, 맛있는 음식, 동물, 풍경 사진, 음악을 좋아하십니다.\n자세한 목록을 열어 드리겠습니다.','w-likes'],
  ['노래 틀어 줘',['노래','음악','플레이리스트','틀어'],'플레이리스트를 열어 드리겠습니다.\n마음에 드는 곡을 골라 재생해 보십시오.','w-music'],
  ['게임 할래',['게임','심심','놀자','반응'],'반응속도 게임을 준비했습니다.\n초록색이 되는 순간 누르십시오. 행운을 빕니다.','w-game'],
