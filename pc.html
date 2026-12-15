@@ -92,13 +92,13 @@ button{font:inherit;color:inherit;cursor:pointer}
 .reel{transform-box:fill-box;transform-origin:center}.spin .reel{animation:spin 2.4s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
 .prog{margin-top:12px}.tm{display:flex;justify-content:space-between;font-size:14px;color:var(--dim)}#seek{width:100%;margin:2px 0 0;accent-color:var(--fr)}
 #msg{min-height:1.4em;margin:4px 0 0;text-align:center;font-size:14px;color:#a0521d}#msg a{color:inherit}
-.wheel{position:relative;width:136px;height:136px;margin:2px auto 4px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff,#e3efe9 70%);border:4px solid var(--frd);box-shadow:inset -6px -6px 0 var(--soft),4px 4px 0 #00000033}
-.wheel .lb{position:absolute;top:8px;left:0;right:0;text-align:center;font-size:13px;color:var(--frd);letter-spacing:1px}
-.wheel button{position:absolute;border:0;background:none;color:var(--frd);font-size:18px;display:grid;place-items:center;width:40px;height:40px;border-radius:50%}
+.wheel{position:relative;width:136px;height:136px;margin:2px auto 8px;border-radius:50%;background:radial-gradient(circle at 50% 35%,#fff,#e3efe9 70%);border:4px solid var(--frd);box-shadow:inset 0 -6px 0 var(--soft),0 4px 0 #00000033}
+.wheel .lb{position:absolute;top:12px;left:0;right:0;text-align:center;font-size:13px;line-height:16px;color:var(--frd);letter-spacing:1px;text-indent:1px}
+.wheel button{position:absolute;border:0;padding:0;background:none;color:var(--frd);font-size:14px;line-height:1;display:grid;place-items:center;width:36px;height:36px;border-radius:50%}
 .wheel button:hover{background:#ffffff99}.wheel button:disabled{opacity:.4;pointer-events:none}
-#prv{left:2px;top:44px}#nxt{right:2px;top:44px;font-size:14px}#mut{left:50%;bottom:0;transform:translateX(-50%);font-size:15px}
-#ply{left:50%;top:50%;width:54px;height:54px;transform:translate(-50%,-40%);background:var(--fr)!important;color:#fbf6ec!important;border:3px solid var(--frd)!important;box-shadow:inset -4px -4px 0 #1d4f4b;font-size:22px}
-.vol{display:flex;align-items:center;gap:8px;margin:8px auto 0;max-width:260px;font-size:14px;color:var(--dim)}#vol{flex:1;accent-color:var(--fr)}#vv{width:28px;text-align:right}</style>
+#prv,#nxt{top:50%;transform:translateY(-50%);letter-spacing:-2px;text-indent:-2px}#prv{left:4px}#nxt{right:4px}#mut{left:50%;bottom:4px;width:30px;height:30px;transform:translateX(-50%);font-size:15px}
+#ply{left:50%;top:50%;width:54px;height:54px;transform:translate(-50%,-50%);background:var(--fr)!important;color:#fbf6ec!important;border:3px solid var(--frd)!important;box-shadow:inset -4px -4px 0 #1d4f4b;font-size:22px}
+.vol{display:flex;align-items:center;gap:8px;margin:8px auto 0;max-width:260px;font-size:14px;color:var(--dim)}.vol>span{flex:none;width:28px;text-align:center}#vol{flex:1;min-width:0;margin:0;accent-color:var(--fr)}</style>
   <div class="pane list" id="stage">
     <div id="now"><span class="n"></span><span class="t"></span><span class="d"></span></div>
     <ul id="songs"></ul>
@@ -114,7 +114,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   <div class="prog"><div class="tm"><span id="cur">0:00</span><span id="dur">0:00</span></div><input type="range" id="seek" min="0" max="1000" value="0" aria-label="재생 위치" disabled></div>
   <p id="msg" role="status"></p>
   <div class="wheel"><span class="lb">HANBIN</span>
-    <button id="prv" aria-label="이전 곡">◀</button><button id="ply" aria-label="재생">▶</button><button id="nxt" aria-label="다음 곡">▶▶</button><button id="mut" aria-label="소리 끄기">🔊</button>
+    <button id="prv" aria-label="이전 곡">◀◀</button><button id="ply" aria-label="재생">▶</button><button id="nxt" aria-label="다음 곡">▶▶</button><button id="mut" aria-label="소리 끄기">🔊</button>
   </div>
   <div class="vol"><span aria-hidden="true">🔈</span><input type="range" id="vol" min="0" max="100" value="70" aria-label="소리 크기" disabled><span id="vv">70</span></div>
 </div></section>
